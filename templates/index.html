@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask POST Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <!-- INPUT -->
+        <div class="card">
+            <h2>Input Data</h2>
+
+            <form method="POST">
+                <label>Nama</label>
+                <input type="text" name="nama" required>
+
+                <label>Umur</label>
+                <input type="number" name="umur" required>
+
+                <button type="submit">Kirim Data</button>
+            </form>
+        </div>
+
+        <!-- OUTPUT -->
+        <div class="card output">
+            <h2>Output Data</h2>
+
+            {% if data %}
+                <p><strong>Nama:</strong> {{ data.nama }}</p>
+                <p><strong>Umur:</strong> {{ data.umur }}</p>
+            {% else %}
+                <p class="placeholder">Belum ada data</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
